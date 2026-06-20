@@ -338,33 +338,7 @@ ul{list-style:none;}
 [data-reveal].reveal-pending{opacity:0;transform:translateY(20px);}
 [data-reveal].in-view{opacity:1;transform:none;}
 
-/* ── RESPONSIVE ── */
-@media(min-width:880px){.status-item-mid{display:flex;}}
-@media(max-width:980px){
-  .hero-inner{grid-template-columns:1fr;}.hero-right{order:-1;max-width:480px;}
-  .about-grid{grid-template-columns:1fr;}
-  .ai-grid{grid-template-columns:1fr;}
-  .project-grid,.project-grid-reverse{grid-template-columns:1fr;direction:ltr;}
-  .project-visual{order:-1;}
-  .ide-sidebar{display:none;}
-}
-@media(max-width:760px){
-  .nav-tabs{position:fixed;top:var(--header-h);left:0;right:0;height:calc(100vh - var(--header-h));background:var(--void);flex-direction:column;align-items:flex-start;padding:24px;gap:6px;transform:translateX(100%);transition:transform .35s var(--ease);overflow-y:auto;z-index:1500;}
-  .nav-tabs.open{transform:translateX(0);}
-  .nav-tab{font-size:1.05rem;padding:14px 10px;width:100%;}
-  .nav-toggle{display:flex;}
-  .stats-grid{grid-template-columns:repeat(2,1fr);gap:30px 20px;}
-  #particleCanvas{opacity:.35;}
-}
-@media(max-width:520px){.hero{padding:48px 0 80px;}.channels-grid{grid-template-columns:1fr;}}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto;}
-  .scan-sweep,.glow-orb,.eyebrow-dot,.status-dot,.readout-val-live::before,.t-cursor,.scroll-cue,.scan-line,.bar{animation:none!important;}
-  [data-reveal]{transition:none;}
-  #particleCanvas,.cursor-glow{display:none;}
-}
-
-/* ── DEV SNAPSHOT GRID (replaces timeline in About) ── */
+/* ── DEV SNAPSHOT GRID ── */
 .snap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px;}
 .snap-card{background:var(--panel);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:22px 20px;transition:transform .15s ease-out,border-color .25s,background .25s;}
 .snap-card:hover{border-color:var(--blue);background:var(--elevated);}
@@ -372,5 +346,183 @@ ul{list-style:none;}
 .snap-label{font-family:var(--font-data);font-size:.68rem;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px;}
 .snap-title{font-family:var(--font-display);font-weight:600;font-size:1rem;margin-bottom:8px;color:var(--text-primary);}
 .snap-desc{font-size:.86rem;color:var(--text-secondary);line-height:1.6;}
-@media(max-width:980px){.snap-grid{grid-template-columns:repeat(2,1fr);}}
-@media(max-width:520px){.snap-grid{grid-template-columns:1fr;}}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE — from wide to narrow
+══════════════════════════════════════════ */
+
+/* ── 880px+: show middle status strip item ── */
+@media(min-width:880px){
+  .status-item-mid{display:flex;}
+}
+
+/* ── ≤980px: tablet / large phone landscape ── */
+@media(max-width:980px){
+  .hero-inner{grid-template-columns:1fr;}
+  /* hero-right panel: show condensed above the text on tablet */
+  .hero-right{order:-1;max-width:560px;margin-bottom:8px;}
+  .about-grid{grid-template-columns:1fr;}
+  .ai-grid{grid-template-columns:1fr;}
+  .ai-grid > *{min-width:0;}
+  .ai-copilot-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .ai-copilot-grid > *{min-width:0;}
+  .project-grid,.project-grid-reverse{grid-template-columns:1fr;direction:ltr;}
+  .project-visual{order:-1;margin-bottom:8px;}
+  .ide-sidebar{display:none;}
+  .snap-grid{grid-template-columns:repeat(2,1fr);}
+  /* AI demo code: allow horizontal scroll instead of overflow */
+  .ai-demo-body{overflow-x:auto;font-size:.82rem;}
+}
+
+/* ── ≤760px: mobile nav + general tightening ── */
+@media(max-width:760px){
+  /* Prevent horizontal scroll: the nav-tabs translateX(100%) was parking
+     the fixed panel at x=393–786, exactly doubling body scrollWidth.
+     Using 101vw keeps it fully off-screen without inflating layout area.
+     overflow:clip on html clips without creating a scroll container. */
+  html{overflow-x:clip;}
+  body{overflow-x:hidden;max-width:100vw;}
+  .cursor-glow{width:280px;height:280px;}
+  .glow-orb-blue{width:260px;height:260px;}
+  .glow-orb-magenta{width:220px;height:220px;}
+  .about-orb{width:220px;height:220px;right:-60px;top:-60px;}
+  .contact-orb{width:300px;height:300px;right:-80px;top:-100px;}
+  .ai-orb:first-of-type{width:260px;height:260px;}
+
+  /* Nav drawer */
+  .nav-tabs{
+    position:fixed;top:var(--header-h);left:0;right:0;
+    height:calc(100vh - var(--header-h));
+    background:var(--void);
+    flex-direction:column;align-items:flex-start;
+    padding:28px 24px;gap:4px;
+    transform:translateX(101vw);
+    transition:transform .35s var(--ease);
+    overflow-y:auto;z-index:1500;
+  }
+  .nav-tabs.open{transform:translateX(0);}
+  .nav-tab{font-size:1.1rem;padding:16px 10px;width:100%;border-radius:0;border-bottom:1px solid var(--border-subtle);}
+  .nav-tab:last-child{border-bottom:none;}
+  .nav-toggle{display:flex;}
+
+  /* Stats: 2 column */
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:28px 16px;}
+  .stat-number{font-size:clamp(1.7rem,6vw,2.3rem);}
+
+  /* Reduce particles on mobile — saves battery */
+  #particleCanvas{opacity:.3;}
+
+  /* Sections: reduce vertical padding */
+  #about,#skills,#ai,#projects,#contact{padding:70px 0;}
+
+  /* AI copilot: single column on mobile */
+  .ai-copilot-grid{grid-template-columns:1fr;}
+
+  /* Back-to-top: smaller on mobile, away from bottom bar */
+  .back-to-top{width:42px;height:42px;right:16px;bottom:20px;}
+}
+
+/* ── ≤600px: small phones, tighten further ── */
+@media(max-width:600px){
+  /* Status strip: hide clock to prevent overlap with freq bar readout */
+  .status-item-clock{display:none;}
+  .freq-readout{display:none;} /* bar itself is enough signal */
+
+  /* Hero: compact — no min-height trap on small phones */
+  .hero{
+    padding:48px 0 56px;
+    min-height:auto;
+    align-items:flex-start;
+  }
+  /* Hide the telemetry panel on small phones — it takes too much space */
+  .hero-right{display:none;}
+  /* Title: tighter on tiny screens */
+  .hero-title{font-size:clamp(2.2rem,11vw,3rem);line-height:1.08;}
+  .hero-lead{font-size:.97rem;}
+  .hero-ctas{gap:10px;}
+  .btn{padding:12px 20px;font-size:.9rem;}
+
+  /* Signal meter: stack label above bars on tiny width */
+  .signal-meter{flex-wrap:wrap;gap:8px;padding:10px 14px;}
+
+  /* About: readout panel full width, sensible row layout */
+  .readout-row{padding:12px 14px;gap:10px;}
+  .readout-key{font-size:.7rem;}
+  .readout-val{font-size:.88rem;overflow-wrap:break-word;word-break:break-word;}
+  .readout-val-live{font-size:.78rem;}
+
+  /* Snap cards: single column, slightly smaller */
+  .snap-grid{grid-template-columns:1fr;gap:12px;}
+  .snap-card{padding:18px 16px;}
+  .snap-title{font-size:.94rem;}
+  .snap-desc{font-size:.82rem;}
+
+  /* IDE window: hide tabs that overflow, rely on file tree (also hidden) —
+     just show the code pane cleanly */
+  .ide-titlebar-label{display:none;}
+  .ide-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .ide-tab{padding:9px 12px;font-size:.74rem;}
+  .ide-code{font-size:.8rem;}
+  .code-ln{flex:0 0 26px;padding-right:8px;font-size:.72rem;}
+  .ide-statusbar{font-size:.64rem;padding:5px 10px;}
+
+  /* AI demo: proper scrollable code block, not wrapping prose */
+  .ai-demo-panel{max-width:100%;overflow:hidden;}
+  .ai-demo-body{font-size:.78rem;padding:14px 14px;overflow-x:auto;white-space:normal;-webkit-overflow-scrolling:touch;}
+  .ai-demo-body > *{display:block;}
+  .ai-accept-row{padding:8px 14px 12px;flex-wrap:wrap;gap:8px;}
+  .ai-tab-btn{font-size:.72rem;padding:6px 10px;}
+  .ai-copilot-card{padding:16px 16px;overflow:hidden;max-width:100%;}
+  .ai-copilot-name{font-size:.96rem;}
+  .ai-copilot-desc{font-size:.84rem;overflow-wrap:break-word;word-break:break-word;}
+  .ai-copilot-meta{font-size:.68rem;}
+
+  /* Back-to-top: move further from bottom so it doesn't clip content */
+  .back-to-top{width:40px;height:40px;right:14px;bottom:28px;}
+
+  /* Projects: level badge + xp bar compact */
+  .level-meta{gap:10px;}
+  .level-badge{font-size:.7rem;padding:5px 11px;}
+  .project-name{font-size:clamp(1.5rem,7vw,1.9rem);}
+  .project-desc{font-size:.93rem;}
+  .stack-tag{font-size:.74rem;padding:5px 10px;}
+  .xp-bar-wrap{max-width:100%;}
+  /* Project mock panels: compact height */
+  .signal-body{min-height:220px;}
+
+  /* Achievement pills: wrap nicely */
+  .achievement-strip{gap:8px;}
+  .achievement-pill{font-size:.76rem;padding:8px 14px;}
+  .achievement-pill svg{width:14px;height:14px;}
+
+  /* Contact: single column already, just tighten padding */
+  .channel-card{padding:18px 16px;}
+  .channel-label{font-size:.66rem;}
+  .channel-value{font-size:.9rem;}
+  .channel-cta{font-size:.74rem;}
+  .card-action-btn{font-size:.75rem;padding:9px 14px;}
+  .copy-row{gap:10px;}
+
+  /* Footer */
+  .footer-inner{flex-direction:column;align-items:flex-start;gap:4px;font-size:.78rem;}
+}
+
+/* ── ≤400px: very narrow (Galaxy S series, etc.) ── */
+@media(max-width:400px){
+  html{font-size:100%;} /* undo the 107.5% scale boost on tiny screens */
+  .section-title{font-size:1.75rem;}
+  .hero-title{font-size:2rem;}
+  .eyebrow-panel{font-size:.7rem;padding:6px 10px;}
+  .ide-code{font-size:.74rem;}
+}
+
+/* ── Reduced motion ── */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .scan-sweep,.glow-orb,.eyebrow-dot,.status-dot,
+  .readout-val-live::before,.t-cursor,.scroll-cue,
+  .scan-line,.bar{animation:none!important;}
+  [data-reveal]{transition:none;}
+  #particleCanvas,.cursor-glow{display:none;}
+  .tilt-card{transition:none;}
+}
