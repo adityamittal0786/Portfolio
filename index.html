@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Aditya Mittal — Web Developer &amp; BCA Student</title>
+<meta name="description" content="Portfolio of Aditya Mittal — BCA student at Sharda University, building real deployed web products with an AI-paired workflow.">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233ea6ff'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2305070d' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%2305070d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Live background -->
+<canvas id="particleCanvas" aria-hidden="true"></canvas>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<!-- Boot -->
+<div id="bootOverlay" class="boot-overlay" aria-hidden="true">
+  <div class="boot-inner">
+    <p class="boot-logo">[AM]</p>
+    <p class="boot-line" id="bootLine">INITIALISING SIGNAL.OS<span id="bootDots">...</span></p>
+    <div class="boot-bar"><div class="boot-bar-fill" id="bootBarFill"></div></div>
+    <p class="boot-pct" id="bootPct">0%</p>
+  </div>
+</div>
+
+<!-- Scroll progress -->
+<div id="freqBar" class="freq-bar" aria-hidden="true">
+  <div class="freq-bar-fill" id="freqBarFill"></div>
+  <span class="freq-readout" id="freqReadout">0.0%</span>
+</div>
+
+<!-- SVG sprite -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+  <defs>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M3 6.5l9 6 9-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-7.4 7-12a7 7 0 0 0-14 0c0 4.6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-sig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v-3"/><path d="M9 18v-7"/><path d="M14 18V8"/><path d="M19 18V4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><line x1="8" y1="14" x2="8" y2="14"/><line x1="16" y1="14" x2="16" y2="14"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v6a6 6 0 0 1-12 0V2z"/><path d="M6 6H3a2 2 0 0 0 0 4h3"/><path d="M18 6h3a2 2 0 0 0 0 4h-3"/><path d="M12 14v4"/><path d="M8 20h8"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.9-.8-1.5-1.78-1.67-2.08-.17-.3-.02-.46.13-.61.15-.15.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.05-.52-.1-.15-.6-1.45-.83-2-.22-.52-.45-.45-.62-.46h-.53c-.17 0-.45.07-.7.34-.25.27-.94.92-.94 2.24 0 1.32.96 2.6 1.1 2.78.13.17 1.83 2.8 4.5 3.8 2.66 1 2.66.67 3.14.63.48-.05 1.56-.64 1.78-1.25.22-.62.22-1.15.15-1.25-.07-.1-.27-.17-.57-.32z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.95-1.46A10 10 0 1 0 12 2z"/></symbol>
+    <symbol id="i-li" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.5 4.78 5.77V21H17.6v-5.7c0-1.36-.02-3.1-1.9-3.1-1.9 0-2.2 1.48-2.2 3v5.8H9.6z"/></symbol>
+  </defs>
+</svg>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="status-strip">
+    <div class="status-strip-inner">
+      <span class="status-item"><span class="status-dot"></span> LINK ACTIVE</span>
+      <span class="status-item status-item-mid">SRC: AGRA, IN · SIGNAL.OS v2.0</span>
+      <span class="status-item status-item-clock" id="clockReadout">00:00:00 IST</span>
+    </div>
+  </div>
+  <nav class="nav-inner">
+    <a href="#hero" class="nav-logo"><span class="logo-bracket">[</span>AM<span class="logo-bracket">]</span><span class="logo-sub">SIGNAL.OS</span></a>
+    <ul class="nav-tabs" id="navTabs">
+      <li><a href="#about"    class="nav-tab">About</a></li>
+      <li><a href="#skills"   class="nav-tab">Skills</a></li>
+      <li><a href="#ai"       class="nav-tab">AI Workflow</a></li>
+      <li><a href="#projects" class="nav-tab">Projects</a></li>
+      <li><a href="#contact"  class="nav-tab">Contact</a></li>
+    </ul>
+    <button id="navToggle" class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ═══════════════════════════════════════════════════
+     HERO  — Professional theme
+═══════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="scan-sweep"></div>
+    <div class="grid-overlay"></div>
+    <div class="glow-orb glow-orb-blue"></div>
+    <div class="glow-orb glow-orb-magenta"></div>
+  </div>
+  <div class="container hero-inner">
+    <div class="hero-left">
+      <div class="eyebrow-panel" data-reveal><span class="eyebrow-dot"></span>INCOMING TRANSMISSION — DECODED</div>
+      <h1 class="hero-title" data-reveal>Aditya<br>Mittal</h1>
+      <p class="hero-role" data-reveal><span class="role-bracket">&lt;</span> Web Developer <span class="role-sep">/</span> BCA Student <span class="role-bracket">&gt;</span></p>
+      <p class="hero-lead" data-reveal>Second-year BCA student at Sharda University, building and shipping real deployed web products — paired with AI tools to learn faster and move from idea to live link quickly.</p>
+      <div class="hero-ctas" data-reveal>
+        <a href="#projects" class="btn btn-primary">View Projects <svg aria-hidden="true"><use href="#i-sig"></use></svg></a>
+        <a href="#contact"  class="btn btn-ghost">Get In Touch</a>
+      </div>
+      <div class="signal-meter" data-reveal>
+        <span class="signal-meter-label">BUILD SIGNAL</span>
+        <div class="signal-bars" aria-hidden="true">
+          <span class="bar" style="--h:35%;--d:0s"></span>
+          <span class="bar" style="--h:55%;--d:.2s"></span>
+          <span class="bar" style="--h:75%;--d:.4s"></span>
+          <span class="bar" style="--h:95%;--d:.6s"></span>
+          <span class="bar" style="--h:100%;--d:.8s"></span>
+        </div>
+        <span class="signal-meter-val">STRONG</span>
+      </div>
+    </div>
+    <div class="hero-right" data-reveal>
+      <div class="panel telemetry-panel tilt-card">
+        <div class="panel-header">
+          <span class="panel-corner panel-corner-tl"></span>
+          <span class="panel-id">PANEL // 00-ID</span>
+          <span class="panel-live"><span class="status-dot"></span> LIVE</span>
+        </div>
+        <div class="panel-body telemetry-body" id="telemetryBody"></div>
+        <div class="panel-footer">
+          <span class="panel-corner panel-corner-br"></span>
+          <span class="panel-freq">FREQ 142.88 MHz</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a href="#about" class="scroll-cue"><span>scroll down</span><svg aria-hidden="true"><use href="#i-down"></use></svg></a>
+</section>
+
+<!-- STATS -->
+<section class="stats" aria-label="Quick facts">
+  <div class="container stats-grid">
+    <div class="stat-item" data-reveal><p class="stat-number" data-count="2">0</p><p class="stat-label">Live Projects</p></div>
+    <div class="stat-item" data-reveal><p class="stat-number" data-count="3">0</p><p class="stat-label">Languages</p></div>
+    <div class="stat-item" data-reveal><p class="stat-number" data-count="10" data-suffix="+">0</p><p class="stat-label">Tools &amp; Platforms</p></div>
+    <div class="stat-item" data-reveal><p class="stat-number">2nd Yr</p><p class="stat-label">BCA Student</p></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     ABOUT  — Telemetry / Professional
+═══════════════════════════════════════════════════ -->
+<section id="about">
+  <div class="about-motif" aria-hidden="true"></div>
+  <div class="about-orb" aria-hidden="true"></div>
+  <div class="container">
+    <span class="section-tag" data-reveal>PANEL 01 — ABOUT ME</span>
+    <h2 class="section-title" data-reveal>Who's transmitting</h2>
+    <p class="section-sub" data-reveal>A quick read on where I am and how I work.</p>
+    <div class="about-grid">
+      <div>
+        <p class="about-body" data-reveal>I'm a second-year BCA student at Sharda University, Agra, learning by building things people can actually open in a browser — not just tutorial projects. I lean on AI pair-programming to move faster and understand more, while still owning every decision in the product.</p>
+        <p class="about-body" data-reveal>Two products are live right now: UniMate, a campus dashboard, and RecruitIQ, a recruiter-facing screening tool. Both started as "can I actually ship this?" experiments and turned into real deployed apps — designed in Figma, built in VS Code, versioned on GitHub, deployed on Vercel.</p>
+        <p class="about-body" data-reveal>I'm not claiming to be an expert yet — I'm early in the journey — but I learn by finishing things, not by collecting half-done tutorials.</p>
+        <!-- Dev Snapshot grid -->
+        <div class="snap-grid" data-reveal>
+          <div class="snap-card tilt-card">
+            <div class="snap-icon">⚡</div>
+            <p class="snap-label">HOW I LEARN</p>
+            <p class="snap-title">By shipping real things</p>
+            <p class="snap-desc">Not tutorials — I learn by building products that actually go live and have URLs people can open.</p>
+          </div>
+          <div class="snap-card tilt-card">
+            <div class="snap-icon">🤖</div>
+            <p class="snap-label">MY EDGE</p>
+            <p class="snap-title">AI-paired workflow</p>
+            <p class="snap-desc">I use AI tools to move faster and iterate more — while still owning every architectural decision myself.</p>
+          </div>
+          <div class="snap-card tilt-card">
+            <div class="snap-icon">🎨</div>
+            <p class="snap-label">DESIGN TOOLS</p>
+            <p class="snap-title">Figma before code</p>
+            <p class="snap-desc">I wireframe and prototype in Figma before writing a single line — I care how things look and feel, not just how they work.</p>
+          </div>
+          <div class="snap-card tilt-card">
+            <div class="snap-icon">🐙</div>
+            <p class="snap-label">VERSION CONTROL</p>
+            <p class="snap-title">Everything on GitHub</p>
+            <p class="snap-desc">All my projects are versioned, committed, and pushed. Clean repos, descriptive commits — nothing stays local.</p>
+          </div>
+          <div class="snap-card tilt-card">
+            <div class="snap-icon">🚀</div>
+            <p class="snap-label">RIGHT NOW</p>
+            <p class="snap-title">2 products live, more coming</p>
+            <p class="snap-desc">UniMate and RecruitIQ are deployed and running. Always prototyping the next idea in parallel.</p>
+          </div>
+          <div class="snap-card tilt-card">
+            <div class="snap-icon">🤝</div>
+            <p class="snap-label">OPEN TO</p>
+            <p class="snap-title">Internships &amp; collabs</p>
+            <p class="snap-desc">Looking for internships, freelance work, and open-source collabs where I can build real things with real people.</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-readout-wrap" data-reveal>
+        <div class="panel readout-panel tilt-card">
+          <div class="panel-header"><span class="panel-id">STATUS // SELF</span></div>
+          <div class="panel-body" style="padding:6px 0;">
+            <div class="readout-row"><span class="readout-key">NAME</span><span class="readout-val">Aditya Mittal</span></div>
+            <div class="readout-row"><span class="readout-key">BASED IN</span><span class="readout-val">Agra, UP, India</span></div>
+            <div class="readout-row"><span class="readout-key">STUDYING</span><span class="readout-val">BCA · Sharda Univ.</span></div>
+            <div class="readout-row"><span class="readout-key">YEAR</span><span class="readout-val">2nd Year</span></div>
+            <div class="readout-row"><span class="readout-key">FOCUS</span><span class="readout-val">Build &amp; Ship</span></div>
+            <div class="readout-row"><span class="readout-key">STATUS</span><span class="readout-val readout-val-live">Open to work</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     SKILLS  — IDE Theme
+═══════════════════════════════════════════════════ -->
+<section id="skills">
+  <div class="ide-orb" aria-hidden="true"></div>
+  <div class="container">
+    <span class="section-tag" data-reveal>PANEL 02 — SKILLS.TS</span>
+    <h2 class="section-title" data-reveal>Equipment Bay</h2>
+    <p class="section-sub" data-reveal>Still early in the journey. Click any skill in the editor to "import" it — hover for a plain-English tooltip.</p>
+
+    <div class="ide-window tilt-card" data-reveal>
+      <div class="ide-titlebar">
+        <div class="ide-dots"><span class="ide-dot ide-dot-red"></span><span class="ide-dot ide-dot-yellow"></span><span class="ide-dot ide-dot-green"></span></div>
+        <span class="ide-titlebar-label">skills.ts — SIGNAL.OS</span>
+      </div>
+      <div class="ide-body">
+        <div class="ide-sidebar">
+          <p class="ide-tree-label">EXPLORER</p>
+          <div class="ide-tree-item active" data-tab="languages"><svg aria-hidden="true"><use href="#i-file"></use></svg>languages.ts</div>
+          <div class="ide-tree-item" data-tab="tools"><svg aria-hidden="true"><use href="#i-file"></use></svg>tools.ts</div>
+          <div class="ide-tree-item" data-tab="ai"><svg aria-hidden="true"><use href="#i-bot"></use></svg>ai-workflow.ts</div>
+        </div>
+        <div class="ide-main">
+          <div class="ide-tabs">
+            <div class="ide-tab active" data-tab="languages"><svg aria-hidden="true"><use href="#i-file"></use></svg>languages.ts</div>
+            <div class="ide-tab" data-tab="tools"><svg aria-hidden="true"><use href="#i-file"></use></svg>tools.ts</div>
+            <div class="ide-tab" data-tab="ai"><svg aria-hidden="true"><use href="#i-bot"></use></svg>ai-workflow.ts</div>
+          </div>
+          <!-- Languages tab -->
+          <div class="ide-code active" data-tab="languages">
+            <div class="code-line"><span class="code-ln">1</span><span class="code-content"><span class="cs">// Core programming languages</span></span></div>
+            <div class="code-line"><span class="code-ln">2</span><span class="code-content"><span class="ck">const</span> languages <span class="cp">=</span> <span class="cp">[</span></span></div>
+            <div class="code-line"><span class="code-ln">3</span><span class="code-content">  <span class="cc" data-tip="A versatile language — great for Android apps, backend systems, and more.">Java</span><span class="cp">,</span></span></div>
+            <div class="code-line"><span class="code-ln">4</span><span class="code-content">  <span class="cc" data-tip="A fast, foundational language — helps you understand how computers actually work.">C</span><span class="cp">,</span></span></div>
+            <div class="code-line"><span class="code-ln">5</span><span class="code-content">  <span class="cc" data-tip="Beginner-friendly and powerful — used for scripting, data, AI, and pretty much everything.">Python</span><span class="cp">,</span></span></div>
+            <div class="code-line"><span class="code-ln">6</span><span class="code-content"><span class="cp">];</span></span></div>
+            <div class="code-line"><span class="code-ln">7</span><span class="code-content"></span></div>
+            <div class="code-line"><span class="code-ln">8</span><span class="code-content"><span class="ck">export default</span> languages<span class="cp">;</span></span></div>
+          </div>
+          <!-- Tools tab -->
+          <div class="ide-code" data-tab="tools">
+            <div class="code-line"><span class="code-ln">1</span><span class="code-content"><span class="cs">// Tools &amp; platforms I use daily</span></span></div>
+            <div class="code-line"><span class="code-ln">2</span><span class="code-content"><span class="ck">const</span> tools <span class="cp">= {</span></span></div>
+            <div class="code-line"><span class="code-ln">3</span><span class="code-content">  versionControl<span class="cp">: [</span><span class="cc" data-tip="Tracks every change — like infinite undo for an entire project.">Git</span><span class="cp">,</span> <span class="cc" data-tip="Where I store, share, and showcase all my code online.">GitHub</span><span class="cp">],</span></span></div>
+            <div class="code-line"><span class="code-ln">4</span><span class="code-content">  editor<span class="cp">: </span><span class="cc" data-tip="My main code editor — where I actually write and organise everything.">VS Code</span><span class="cp">,</span></span></div>
+            <div class="code-line"><span class="code-ln">5</span><span class="code-content">  design<span class="cp">: </span><span class="cc" data-tip="I use this to plan layouts and wireframes before writing code.">Figma</span><span class="cp">,</span></span></div>
+            <div class="code-line"><span class="code-ln">6</span><span class="code-content">  api<span class="cp">: </span><span class="cc" data-tip="Tests how parts of an app talk to each other — like a debugger for HTTP calls.">Postman</span><span class="cp">,</span></span></div>
+            <div class="code-line"><span class="code-ln">7</span><span class="code-content">  hosting<span class="cp">: [</span><span class="cc" data-tip="Drag a folder in and your site is live in seconds.">Netlify</span><span class="cp">,</span> <span class="cc" data-tip="What I used to deploy UniMate and RecruitIQ live.">Vercel</span><span class="cp">,</span> <span class="cc" data-tip="Google's hosting + database platform.">Firebase</span><span class="cp">],</span></span></div>
+            <div class="code-line"><span class="code-ln">8</span><span class="code-content">  packageMgr<span class="cp">: </span><span class="cc" data-tip="Adds ready-made libraries so I don't build everything from scratch.">npm</span><span class="cp">,</span></span></div>
+            <div class="code-line"><span class="code-ln">9</span><span class="code-content"><span class="cp">};</span></span></div>
+            <div class="code-line"><span class="code-ln">10</span><span class="code-content"><span class="ck">export default</span> tools<span class="cp">;</span></span></div>
+          </div>
+          <!-- AI tab -->
+          <div class="ide-code" data-tab="ai">
+            <div class="code-line"><span class="code-ln">1</span><span class="code-content"><span class="cs">// AI co-pilots that ship with me</span></span></div>
+            <div class="code-line"><span class="code-ln">2</span><span class="code-content"><span class="ck">const</span> aiWorkflow <span class="cp">= [</span></span></div>
+            <div class="code-line"><span class="code-ln">3</span><span class="code-content">  <span class="ca" data-tip="AI-powered editor that writes and explains code alongside me as I type.">Cursor</span><span class="cp">,</span>     <span class="cs">// my main AI editor</span></span></div>
+            <div class="code-line"><span class="code-ln">4</span><span class="code-content">  <span class="ca" data-tip="Another AI coding assistant — great for more complex refactoring tasks.">Windsurf</span><span class="cp">,</span>   <span class="cs">// complex refactoring</span></span></div>
+            <div class="code-line"><span class="code-ln">5</span><span class="code-content">  <span class="ca" data-tip="Suggests entire lines and functions as I type — smart autocomplete on steroids.">Copilot</span><span class="cp">,</span>    <span class="cs">// inline suggestions</span></span></div>
+            <div class="code-line"><span class="code-ln">6</span><span class="code-content"><span class="cp">];</span></span></div>
+            <div class="code-line"><span class="code-ln">7</span><span class="code-content"></span></div>
+            <div class="code-line"><span class="code-ln">8</span><span class="code-content"><span class="cs">// I still own every decision — AI speeds up the iteration loop</span></span></div>
+            <div class="code-line"><span class="code-ln">9</span><span class="code-content"><span class="ck">export default</span> aiWorkflow<span class="cp">;</span></span></div>
+          </div>
+          <div class="ide-statusbar">
+            <span>⎇ main · SIGNAL.OS</span>
+            <span id="ideImportLine" style="font-size:.68rem;opacity:.75;">// click any skill above to import it</span>
+            <span>TypeScript · UTF-8</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ide-import-panel" data-reveal id="ideImportPanel" style="font-family:var(--font-data);font-size:.9rem;">
+      <p style="font-size:.7rem;color:var(--text-muted);letter-spacing:.05em;margin-bottom:10px;">IMPORTS</p>
+      <p class="ide-import-line" id="ideImportLine2">// click any skill in the editor to import it here</p>
+      <p style="margin-top:12px;font-size:.78rem;color:var(--text-muted);">Hover any skill name for a plain-English explanation of what it actually does.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     AI WORKFLOW  — AI Theme
+═══════════════════════════════════════════════════ -->
+<section id="ai">
+  <div class="ai-orb" style="width:480px;height:480px;background:var(--purple);top:-160px;right:-100px;" aria-hidden="true"></div>
+  <div class="ai-orb" style="width:300px;height:300px;background:var(--mint);bottom:-100px;left:-60px;" aria-hidden="true"></div>
+  <div class="container">
+    <span class="section-tag" data-reveal style="color:var(--purple);">PANEL 03 — AI WORKFLOW</span>
+    <h2 class="section-title" data-reveal>AI-Paired Development</h2>
+    <p class="section-sub" data-reveal>AI doesn't replace decisions — it speeds up the loop between idea and working code. Here's how I use it.</p>
+
+    <div class="ai-grid" data-reveal>
+      <div>
+        <!-- live AI autocomplete demo -->
+        <div class="ai-demo-panel tilt-card">
+          <div class="ai-demo-header">
+            <svg aria-hidden="true"><use href="#i-bot"></use></svg>
+            GitHub Copilot — inside VS Code
+          </div>
+          <div class="ai-demo-body">
+            <span style="color:var(--blue);">function</span> <span style="color:var(--mint);">fetchStudentData</span><span style="color:var(--text-muted);">(</span><span style="color:var(--text-primary);">studentId</span><span style="color:var(--text-muted);">: string) {</span><br>
+            &nbsp;&nbsp;<span style="color:var(--text-muted);">// fetch from Supabase…</span><br>
+            &nbsp;&nbsp;<span id="aiGhost" class="ai-ghost">const data = await supabase.from('students').select('*').eq('id', studentId);</span><span class="ai-cursor-blink"></span>
+          </div>
+          <div class="ai-accept-row">
+            <button class="ai-tab-btn" id="aiAcceptBtn">⇥ Tab — accept suggestion</button>
+            <span class="ai-stats-line" id="aiStat">✓ Accepted · saved ~40 seconds</span>
+          </div>
+        </div>
+
+        <p style="color:var(--text-secondary);font-size:.95rem;line-height:1.75;margin-top:22px;" data-reveal>
+          <strong style="color:var(--text-primary);">VS Code is my base editor</strong> — where everything gets written, debugged, and committed. The AI tools layer on top: GitHub Copilot lives inside VS Code itself as always-on autocomplete, while Cursor and Windsurf are AI-first editors I switch into for heavier AI-assisted sessions. I write the architecture, make the design calls, and debug the logic — AI speeds up the repetitive parts.
+        </p>
+      </div>
+
+      <div class="ai-copilot-grid">
+        <div class="ai-copilot-card tilt-card" data-reveal style="border-color:rgba(62,166,255,.35);">
+          <p class="ai-copilot-name" style="color:var(--blue);">VS Code ← Base Editor</p>
+          <p class="ai-copilot-desc">My primary editor. Everything gets written, organised, and committed from here — extensions, Git integration, terminal, all in one place.</p>
+          <p class="ai-copilot-meta">PRIMARY EDITOR · Daily use</p>
+        </div>
+        <div class="ai-copilot-card tilt-card" data-reveal>
+          <p class="ai-copilot-name">GitHub Copilot</p>
+          <p class="ai-copilot-desc">Inline autocomplete layered into VS Code — pattern-level suggestions that fill in the predictable parts of code as I type.</p>
+          <p class="ai-copilot-meta">VS CODE PLUGIN · Always-on</p>
+        </div>
+        <div class="ai-copilot-card tilt-card" data-reveal>
+          <p class="ai-copilot-name">Cursor</p>
+          <p class="ai-copilot-desc">An AI-first editor I switch into for heavy AI sessions — rewrites sections, explains errors in plain English, and suggests code in full context.</p>
+          <p class="ai-copilot-meta">AI EDITOR · Heavy sessions</p>
+        </div>
+        <div class="ai-copilot-card tilt-card" data-reveal>
+          <p class="ai-copilot-name">Windsurf</p>
+          <p class="ai-copilot-desc">Handles larger refactoring tasks and multi-file changes — good for restructuring a whole feature at once without losing context.</p>
+          <p class="ai-copilot-meta">AI EDITOR · Refactoring</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     PROJECTS  — Gaming Theme
+═══════════════════════════════════════════════════ -->
+<section id="projects">
+  <div class="gaming-grid-bg" aria-hidden="true"></div>
+  <div class="container">
+    <span class="section-tag gaming-section-tag" data-reveal>PANEL 04 — TRANSMISSION DECK</span>
+    <h2 class="section-title" data-reveal>Things I've Built</h2>
+    <p class="section-sub" data-reveal>Two real deployed products — each broadcasting on its own channel. Not demos, not tutorials. Live links below.</p>
+
+    <!-- UniMate -->
+    <div class="project project-unimate">
+      <div class="project-grid">
+        <div class="project-info" data-reveal>
+          <div class="level-meta">
+            <span class="level-badge"><svg aria-hidden="true"><use href="#i-trophy"></use></svg> LEVEL 01</span>
+            <span class="level-status">LIVE · DEPLOYED</span>
+          </div>
+          <div class="project-chan">CHANNEL 01 <span class="chan-freq">· 88.7 MHz</span></div>
+          <h3 class="project-name">UniMate</h3>
+          <p class="project-tagline">Your University OS</p>
+          <p class="project-desc">A unified academic dashboard that brings timetables, assignments, attendance &amp; bunk planning, CGPA tracking, notes, and live campus announcements into one glass-styled role-based platform — plus a separate admin portal for publishing updates in real time.</p>
+          <div class="xp-bar-wrap">
+            <div class="xp-bar-label"><span>COMPLETION XP</span><span>100%</span></div>
+            <div class="xp-bar"><div class="xp-bar-fill" style="background:linear-gradient(90deg,var(--blue),var(--mint));"></div></div>
+          </div>
+          <div class="project-stack">
+            <span class="stack-tag">Next.js</span><span class="stack-tag">TypeScript</span>
+            <span class="stack-tag">Supabase</span><span class="stack-tag">Tailwind CSS</span>
+            <span class="stack-tag">Framer Motion</span>
+          </div>
+          <a href="https://unimate-typp.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-project">
+            Visit Live Site <svg aria-hidden="true"><use href="#i-ext"></use></svg>
+          </a>
+        </div>
+        <div class="project-visual" data-reveal>
+          <div class="panel signal-frame tilt-card">
+            <div class="panel-header">
+              <span class="panel-id">SIG // UNIMATE</span>
+              <span class="signal-strength" aria-hidden="true"><span class="ss-bar" style="--h:40%"></span><span class="ss-bar" style="--h:65%"></span><span class="ss-bar" style="--h:85%"></span><span class="ss-bar" style="--h:100%"></span></span>
+            </div>
+            <div class="panel-body signal-body unimate-mock">
+              <div class="glass-card widget-timetable">
+                <p class="widget-label">Today</p>
+                <div class="tt-row" style="width:90%"></div>
+                <div class="tt-row" style="width:65%"></div>
+                <div class="tt-row" style="width:78%"></div>
+              </div>
+              <div class="glass-card widget-cgpa">
+                <p class="widget-label">CGPA</p>
+                <div class="cgpa-ring"></div>
+                <p class="widget-sub">8.70 / 10</p>
+              </div>
+              <div class="glass-card widget-attendance">
+                <p class="widget-label">Attendance</p>
+                <div class="att-bar"><div class="att-bar-fill" style="width:84%"></div></div>
+                <p class="widget-sub">84% present</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RecruitIQ -->
+    <div class="project project-recruitiq">
+      <div class="project-grid project-grid-reverse">
+        <div class="project-info" data-reveal>
+          <div class="level-meta">
+            <span class="level-badge"><svg aria-hidden="true"><use href="#i-trophy"></use></svg> LEVEL 02</span>
+            <span class="level-status">LIVE · DEPLOYED</span>
+          </div>
+          <div class="project-chan">CHANNEL 02 <span class="chan-freq">· 104.3 MHz</span></div>
+          <h3 class="project-name">RecruitIQ</h3>
+          <p class="project-tagline">Smarter hiring, faster screening</p>
+          <p class="project-desc">A recruitment-focused web app built to help streamline candidate screening and matching — turning resumes and job requirements into fast, structured insights for recruiters.</p>
+          <div class="xp-bar-wrap">
+            <div class="xp-bar-label"><span>COMPLETION XP</span><span>100%</span></div>
+            <div class="xp-bar"><div class="xp-bar-fill" style="background:linear-gradient(90deg,var(--magenta),var(--purple));"></div></div>
+          </div>
+          <div class="project-stack"><span class="stack-tag">Web App</span></div>
+          <a href="https://recruitiq-d1i313k78-adityamittal0786-3331s-projects.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-project">
+            Visit Live Site <svg aria-hidden="true"><use href="#i-ext"></use></svg>
+          </a>
+        </div>
+        <div class="project-visual" data-reveal>
+          <div class="panel signal-frame tilt-card">
+            <div class="panel-header">
+              <span class="panel-id">SIG // RECRUITIQ</span>
+              <span class="signal-strength" aria-hidden="true"><span class="ss-bar" style="--h:55%"></span><span class="ss-bar" style="--h:75%"></span><span class="ss-bar" style="--h:90%"></span><span class="ss-bar" style="--h:100%"></span></span>
+            </div>
+            <div class="panel-body signal-body recruitiq-mock">
+              <div class="scan-line" aria-hidden="true"></div>
+              <div class="candidate-card"><div class="candidate-avatar"></div><div class="candidate-lines"><div class="cl-line" style="width:75%"></div><div class="cl-line"></div></div><span class="match-badge">92%</span></div>
+              <div class="candidate-card"><div class="candidate-avatar"></div><div class="candidate-lines"><div class="cl-line" style="width:65%"></div><div class="cl-line"></div></div><span class="match-badge">88%</span></div>
+              <div class="candidate-card"><div class="candidate-avatar"></div><div class="candidate-lines"><div class="cl-line" style="width:80%"></div><div class="cl-line"></div></div><span class="match-badge">95%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Achievement strip -->
+      <div class="achievement-strip" data-reveal>
+      <div class="achievement-pill"><svg aria-hidden="true"><use href="#i-zap"></use></svg>2 Projects Live</div>
+      <div class="achievement-pill"><svg aria-hidden="true"><use href="#i-trophy"></use></svg>Both Deployed on Vercel</div>
+      <div class="achievement-pill"><svg aria-hidden="true"><use href="#i-zap"></use></svg>AI-Paired Workflow</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     CONTACT  — Professional
+═══════════════════════════════════════════════════ -->
+<section id="contact">
+  <div class="contact-orb" aria-hidden="true"></div>
+  <div class="container">
+    <span class="section-tag" data-reveal>PANEL 05 — OPEN CHANNELS</span>
+    <h2 class="section-title" data-reveal>Get In Touch</h2>
+    <p class="section-sub" data-reveal>Open to internships, freelance work, and collabs. Pick whichever's easiest — I reply fast.</p>
+
+    <div class="channels-grid" data-reveal>
+      <a href="mailto:adityamittal0786@gmail.com" class="channel-card tilt-card">
+        <div class="channel-card-top"><span class="card-icon"><svg aria-hidden="true"><use href="#i-mail"></use></svg></span><span class="signal-strength" aria-hidden="true"><span class="ss-bar" style="--h:60%"></span><span class="ss-bar" style="--h:80%"></span><span class="ss-bar" style="--h:100%"></span></span></div>
+        <p class="channel-label">EMAIL</p>
+        <p class="channel-value">adityamittal0786@gmail.com</p>
+        <span class="channel-cta">Send Email <svg class="external-icon" aria-hidden="true"><use href="#i-ext"></use></svg></span>
+      </a>
+      <a href="https://www.linkedin.com/in/adityamittal2006" target="_blank" rel="noopener noreferrer" class="channel-card tilt-card">
+        <div class="channel-card-top"><span class="card-icon"><svg aria-hidden="true"><use href="#i-li"></use></svg></span><span class="signal-strength" aria-hidden="true"><span class="ss-bar" style="--h:70%"></span><span class="ss-bar" style="--h:90%"></span><span class="ss-bar" style="--h:100%"></span></span></div>
+        <p class="channel-label">LINKEDIN</p>
+        <p class="channel-value">in/adityamittal2006</p>
+        <span class="channel-cta">Connect on LinkedIn <svg class="external-icon" aria-hidden="true"><use href="#i-ext"></use></svg></span>
+      </a>
+      <a href="https://wa.me/918534983126" target="_blank" rel="noopener noreferrer" class="channel-card tilt-card">
+        <div class="channel-card-top"><span class="card-icon"><svg aria-hidden="true"><use href="#i-wa"></use></svg></span><span class="signal-strength" aria-hidden="true"><span class="ss-bar" style="--h:50%"></span><span class="ss-bar" style="--h:75%"></span><span class="ss-bar" style="--h:95%"></span></span></div>
+        <p class="channel-label">WHATSAPP</p>
+        <p class="channel-value">+91 85349 83126</p>
+        <span class="channel-cta">Chat on WhatsApp <svg class="external-icon" aria-hidden="true"><use href="#i-ext"></use></svg></span>
+      </a>
+      <div class="channel-card channel-card-static">
+        <div class="channel-card-top"><span class="card-icon"><svg aria-hidden="true"><use href="#i-pin"></use></svg></span></div>
+        <p class="channel-label">LOCATION</p>
+        <p class="channel-value">Agra, Uttar Pradesh, India</p>
+      </div>
+    </div>
+
+    <div class="copy-row" data-reveal>
+      <button type="button" class="card-action-btn" data-copy="adityamittal0786@gmail.com">Copy Email</button>
+      <button type="button" class="card-action-btn" data-copy="+91 85349 83126">Copy Phone</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>© <span id="year"></span> Aditya Mittal — Built from scratch, line by line.</p>
+    <p>Signal stable. Channels open.</p>
+  </div>
+</footer>
+
+<button id="backToTop" class="back-to-top" aria-label="Back to top"><svg aria-hidden="true"><use href="#i-down"></use></svg></button>
+
+<script src="js/main.js"></script>
+</body>
+</html>
